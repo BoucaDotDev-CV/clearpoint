@@ -1,0 +1,16 @@
+services:
+  runner:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4318:4318"
+    environment:
+      RUNNER_TOKEN: ${RUNNER_TOKEN:?Set a random RUNNER_TOKEN of at least 32 characters}
+      RUNNER_ALLOWED_HOSTS: ${RUNNER_ALLOWED_HOSTS:-}
+    security_opt:
+      - seccomp=./seccomp_profile.json
+    shm_size: "1gb"
+    mem_limit: "2g"
+    pids_limit: 256
+    cpus: 2
